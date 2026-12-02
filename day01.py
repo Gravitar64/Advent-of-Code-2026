@@ -1,13 +1,14 @@
-import time
-
+import time, collections, math
 
 def load(file):
   with open(file) as f:
-    pass
+    return list(map(int,f.readlines()))
 
 
-def solve(p):
-  pass
+def solve(puzzle):
+  ids = [id for id,n in collections.Counter(puzzle).most_common()]
+  return math.prod(ids[:3]), math.prod(ids[-3:])
+  
 
 
 time_start = time.perf_counter()
