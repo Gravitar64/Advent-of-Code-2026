@@ -6,7 +6,7 @@ def load(file):
 
 
 def solve(puzzle):
-  print(puzzle)
+  return puzzle
 
 
 time_start = time.perf_counter()
