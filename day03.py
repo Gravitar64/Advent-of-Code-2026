@@ -2,13 +2,9 @@ import time
 
 
 def load(file):
-  grid = set()
   with open(file) as f:
-    for y, zeile in enumerate(f.readlines()):
-      for x, c in enumerate(zeile):
-        if c != '#': continue
-        grid.add((x, y))
-  return grid
+    return {(x,y) for y,z in enumerate(f.readlines()) for x,c in enumerate(z) if c == '#'}
+    
 
 
 def dist2trees_on_same_row(x, y, puzzle):
