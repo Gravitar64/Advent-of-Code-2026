@@ -7,34 +7,34 @@ def load(file):
     return f.read().split('\n')
 
 
+def xy(s):
+  return z3.Reals(f'{s}_x {s}_y')
+
+
 def feed_the_model(puzzle):
   solver = z3.Solver()
   for row in puzzle:
     match row.split():
-      case [key, _, _, pos]:
-        for var, num in zip(xy(key), pos.split(',')):
+      case [key, _, _, nums]:
+        for var, num in zip(xy(key), nums.split(',')):
           solver.add(var == int(num))
-
-      case [key, _, pos, _, rel]:
-        for var, num, r in zip(xy(key), pos.split(','), xy(rel)):
-          solver.add(var == r + int(num))
-
+      
+      case [key, _, nums, _, b]:
+        for var, num, ref in zip(xy(key), nums.split(','), xy(b)):
+          solver.add(var == ref + int(num))
+      
       case [key, _, _, a, _, b]:
         for var, low, high in zip(xy(key), xy(a), xy(b)):
-          solver.add(2 * var == low + high)
+          solver.add(var == (low + high) / 2)
 
   solver.check()
   return solver.model()
 
 
-def xy(var):
-  return z3.Reals(f'{var}x {var}y')
-
-
 def solve(puzzle):
   model = feed_the_model(puzzle)
-  part1 = tuple(model[n] for n in xy('SHOVEL'))
-  part2 = tuple(model[n] for n in xy('X'))
+  part1 = tuple(model[v] for v in xy('SHOVEL'))
+  part2 = tuple(model[v] for v in xy('X'))
   return part1, part2
 
 
