@@ -17,12 +17,12 @@ def feed_the_model(puzzle):
     match row.split():
       case [key, _, _, nums]:
         for var, num in zip(xy(key), nums.split(',')):
-          solver.add(var == int(num))
-      
-      case [key, _, nums, _, b]:
-        for var, num, ref in zip(xy(key), nums.split(','), xy(b)):
-          solver.add(var == ref + int(num))
-      
+          solver.add(var == num)
+
+      case [key, _, nums, _, ref]:
+        for var, num, r in zip(xy(key), nums.split(','), xy(ref)):
+          solver.add(var == r + num)
+
       case [key, _, _, a, _, b]:
         for var, low, high in zip(xy(key), xy(a), xy(b)):
           solver.add(var == (low + high) / 2)
@@ -33,8 +33,8 @@ def feed_the_model(puzzle):
 
 def solve(puzzle):
   model = feed_the_model(puzzle)
-  part1 = tuple(model[v] for v in xy('SHOVEL'))
-  part2 = tuple(model[v] for v in xy('X'))
+  part1 = tuple(model[n] for n in xy('SHOVEL'))
+  part2 = tuple(model[n] for n in xy('X'))
   return part1, part2
 
 
